@@ -1,0 +1,150 @@
+    :root {
+            --qdit-navy: #3a4bcd;
+            --qdit-red: #ff5a6b;
+            --qdit-dark-navy: #2a3a9d;
+            --qdit-light-navy: #5a6bed;
+            --qdit-light-red: #ff7b8a;
+            --qdit-dark-red: #e64956;
+            --qdit-bg: #f8fafc;
+            --qdit-card: #ffffff;
+            --qdit-text: #1e293b;
+            --qdit-text-light: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--qdit-bg);
+            color: var(--qdit-text);
+            overflow-x: hidden;
+        }
+        
+        .hero-gradient {
+            background: radial-gradient(circle at 70% 30%, rgba(58, 75, 205, 0.15) 0%, rgba(248, 250, 252, 1) 70%);
+            background-color: var(--qdit-bg);
+        }
+        
+        .quantum-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(58, 75, 205, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 90, 107, 0.08) 0%, transparent 50%);
+        }
+        
+        .card-hover-effect {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover-effect:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(58, 75, 205, 0.15), 0 10px 10px -5px rgba(255, 90, 107, 0.1);
+        }
+        
+        .glow {
+            box-shadow: 0 0 15px rgba(58, 75, 205, 0.3);
+        }
+        
+        .quantum-dots {
+            background-image: radial-gradient(circle, rgba(30,40,117,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .qdit-primary {
+            background-color: var(--qdit-navy);
+        }
+        
+        .qdit-secondary {
+            background-color: var(--qdit-red);
+        }
+        
+        .qdit-hover-primary:hover {
+            background-color: var(--qdit-light-navy);
+        }
+        
+        .qdit-hover-secondary:hover {
+            background-color: var(--qdit-light-red);
+        }
+        
+        .qdit-text-primary {
+            color: var(--qdit-navy);
+        }
+        
+        .qdit-text-secondary {
+            color: var(--qdit-red);
+        }
+        
+        .qdit-border-primary {
+            border-color: var(--qdit-navy);
+        }
+        
+        .qdit-border-secondary {
+            border-color: var(--qdit-red);
+        }
+        
+        .qdit-gradient-text {
+            background: linear-gradient(135deg, var(--qdit-navy) 0%, var(--qdit-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .qdit-gradient-bg {
+            background: linear-gradient(135deg, var(--qdit-navy) 0%, var(--qdit-red) 100%);
+        }
+        @keyframes fadeup {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeup {
+            animation: fadeup 1s ease-out forwards;
+        }
+
+        .delay-150 {
+            animation-delay: 0.15s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+          /* Custom Animation Classes */
+        .animate-quantum-fade {
+            opacity: 0;
+            animation: quantumFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes quantumFade {
+            to { opacity: 1; }
+        }
+        
+
+    
+          .quote-slide {
+            transition: all 0.1s ease-in-out;
+        }
+        .active-slide {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 10;
+        }
+        .inactive-slide {
+            opacity: 0;
+            transform: scale(0.9);
+            z-index: 0;
+        }
+        /* Add this to your style section */
+#mobile-menu {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+
+/* Ensure dropdowns have proper z-index */
+.relative.group .absolute {
+    z-index: 60;
+}

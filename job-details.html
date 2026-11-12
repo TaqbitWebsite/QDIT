@@ -1,0 +1,653 @@
+ 
+
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+ <head>
+    <link rel="icon" href="./assets/qdit favicon.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | Qdit Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        qdit: {
+                            primary: '#1e40af',
+                            dark: '#0f172a',
+                            gradient: 'linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .job-header-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+        .highlight-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .highlight-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .prose ul li:before {
+            background-color: #1e40af;
+        }
+        .apply-section {
+            background: rgba(241, 245, 249, 0.7);
+            backdrop-filter: blur(10px);
+        }
+            .submit-btn {
+     background-color: #1e40af !important; /* Light gray for disabled state */
+    color: #9ca3af; /* Gray text for disabled state */
+    cursor: not-allowed;
+}
+
+.submit-btn-enabled {
+    background-color: #1e40af !important; /* Your qdit primary blue */
+}
+
+
+
+#submit-btn {
+    transition: all 0.3s ease;
+}
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+     <!-- Navigation (same as index.html) -->
+<div id="header-placeholder"></div>
+    
+
+    <!-- Job Details -->
+    <section class="py-16 animate-fade-in">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Job Header Card -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8 highlight-card">
+                <div class="job-header-gradient p-8 md:p-10 text-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                        <div class="space-y-4">
+                            <h1 id="job-title" class="text-3xl md:text-4xl font-bold tracking-tight">Loading...</h1>
+                            
+                            <div class="flex flex-wrap gap-3 items-center">
+                                <span id="job-location" class="flex items-center bg-white bg-opacity-10 px-3 py-1 rounded-full">
+                                    <i class="fas fa-briefcase mr-2 text-blue-200"></i>
+                                    <span class="text-blue-50">Loading...</span>
+                                </span>
+                                <span id="job-type" class="flex items-center bg-white bg-opacity-10 px-3 py-1 rounded-full">
+                                    <i class="fas fa-map-marker-alt  mr-2 text-blue-200"></i>
+                                    <span class="text-blue-50">Loading...</span>
+                                </span>
+                                <span id="job-department" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                    Loading...
+                                </span>
+                            </div>
+                        </div>
+                        <a href="#apply" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-all duration-300 transform hover:scale-105">
+    Apply Now <i class="fas fa-arrow-right ml-2"></i>
+</a>
+                    </div>
+                </div>
+
+                <!-- Job Content -->
+                <div class="p-8 md:p-10">
+                    <div class="prose max-w-none">
+                        <!-- Description Section -->
+                        <div class="mb-12">
+                            <div class="flex items-center mb-6">
+                                <div class="w-8 h-0.5 bg-Taqbit-primary mr-4"></div>
+                                <h2 class="text-2xl font-bold text-gray-900">Job Description</h2>
+                            </div>
+                            <div id="job-description" class="text-gray-700 leading-relaxed">
+                                <div class="animate-pulse space-y-3">
+                                    <div class="h-4 bg-gray-200 rounded w-full"></div>
+                                    <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+                                    <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Responsibilities Section -->
+                        <div class="mb-12">
+                            <div class="flex items-center mb-6">
+                                <div class="w-8 h-0.5 bg-Taqbit-primary mr-4"></div>
+                                <h2 class="text-2xl font-bold text-gray-900">Key Responsibilities</h2>
+                            </div>
+                            <ul id="job-responsibilities" class="space-y-3 pl-5">
+                                <li class="relative before:absolute before:left-0 before:top-2.5 before:w-2 before:h-2 before:rounded-full before:bg-qdit-primary text-gray-700 pl-4">
+                                    <div class="h-4 bg-gray-200 rounded w-3/4 animate-pulse"></div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Requirements Section -->
+                        <div class="mb-12">
+                            <div class="flex items-center mb-6">
+                                <div class="w-8 h-0.5 bg-Taqbit-primary mr-4"></div>
+                                <h2 class="text-2xl font-bold text-gray-900">Requirements</h2>
+                            </div>
+                            <ul id="job-requirements" class="space-y-3 pl-5">
+                                <li class="relative before:absolute before:left-0 before:top-2.5 before:w-2 before:h-2 before:rounded-full before:bg-qdit-primary text-gray-700 pl-4">
+                                    <div class="h-4 bg-gray-200 rounded w-3/4 animate-pulse"></div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Benefits Section -->
+                        <div class="mb-12">
+                            <div class="flex items-center mb-6">
+                                <div class="w-8 h-0.5 bg-Taqbit-primary mr-4"></div>
+                                <h2 class="text-2xl font-bold text-gray-900">Benefits</h2>
+                            </div>
+                            <ul id="job-benefits" class="space-y-3 pl-5">
+                                <li class="relative before:absolute before:left-0 before:top-2.5 before:w-2 before:h-2 before:rounded-full before:bg-qdit-primary text-gray-700 pl-4">
+                                    <div class="h-4 bg-gray-200 rounded w-3/4 animate-pulse"></div>
+                                </li>
+                            </ul>
+                        </div>
+
+                         <!-- Key Skills Section -->
+                        <div class="mb-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-8 h-0.5 bg-Taqbit-primary mr-4"></div>
+                                <h2 class="text-2xl font-bold text-gray-900">Key Skills</h2>
+                            </div>
+                            <ul id="job-key-skills" class="space-y-3 pl-5">
+                                <li class="relative before:absolute before:left-0 before:top-2.5 before:w-2 before:h-2 before:rounded-full before:bg-qdit-primary text-gray-700 pl-4">
+                                    <div class="h-4 bg-gray-200 rounded w-3/4 animate-pulse"></div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apply Section -->
+            <div id="apply" class="apply-section rounded-2xl shadow-lg p-8 md:p-10 border border-gray-200">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Apply for This Position</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Join our team of quantum security experts</p>
+                </div>
+                
+             
+                
+                <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+                <!-- action="https://docs.google.com/forms/d/e/1FAIpQLSedu6zPs2WPB8qpl8dCP5ruiKwYBSCPlI5_eyokECN9bDCljg/formResponse" --> 
+                <form id="application-form"
+                action="https://docs.google.com/forms/d/e/1FAIpQLSfQk0oPoEfUSDFA-MVMnPWA5_HuMyzKV7zSIqK9ovUIvRrJmA/formResponse"
+                method="POST"
+                target="hidden_iframe"
+                class="space-y-6">
+
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                <input type="text" name="entry.899466070" required
+                pattern="^[A-Za-z]{2,50}$"
+                title="Only letters allowed (2-50 characters)"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary">
+                </div>
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                <input type="text" name="entry.2058807647" required
+                pattern="^[A-Za-z]{2,50}$"
+                title="Only letters allowed (2-50 characters)"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary">
+                </div>
+
+                </div>
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                <input type="email" name="entry.385347646" required
+                pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                title="Enter a valid email address"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary">
+                </div>
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                <input type="tel" name="entry.758871598"
+                pattern="^[0-9]{10}$"
+                title="Enter a valid 10-digit phone number"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary">
+                </div>
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                <input type="date" name="entry.858769914"
+                max="2008-12-31"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary">
+                </div>
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Resume (Google Drive Link) *</label>
+                <input type="url" name="entry.100687623" required
+                pattern="https://.*"
+                title="Enter a valid URL starting with https://"
+                placeholder="Paste your Google Drive resume link"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary">
+                </div>
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">LinkedIn Profile</label>
+                <input type="url" name="entry.1983603697"
+                pattern="https://(www\.)?linkedin\.com/.*"
+                title="Enter a valid LinkedIn profile URL"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary">
+                </div>
+
+                <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Cover Letter</label>
+                <textarea name="entry.915850070" rows="5"
+                minlength="20" maxlength="1000"
+                pattern="^[A-Za-z0-9\s.,'\"-]{20,1000}$"
+                title="Minimum 20 characters, no special symbols like @#$%"
+                class="form-field mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-qdit-primary"></textarea>
+                </div>
+
+                <div class="flex items-start">
+                <input id="consent" type="checkbox" required
+                class="h-4 w-4 text-qdit-primary border-gray-300 rounded">
+                <label class="ml-3 text-sm text-gray-700">
+                I consent to Qdit Labs processing my data for recruitment purposes *
+                </label>
+                </div>
+
+                <div>
+                <button type="submit"
+                class="w-full py-4 px-6 rounded-lg text-lg font-medium text-white bg-qdit-primary hover:bg-blue-700 transition">
+                Submit Application
+                </button>
+                </div>
+
+                </form>
+
+<script>
+document.querySelectorAll(".form-field").forEach(field => {
+
+  const icon = document.createElement("span");
+  icon.innerHTML = "❗";
+  icon.className = "absolute right-3 top-1/2 -translate-y-1/2 text-red-500 hidden";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "relative";
+  field.parentNode.insertBefore(wrapper, field);
+  wrapper.appendChild(field);
+  wrapper.appendChild(icon);
+
+  const error = document.createElement("p");
+  error.className = "text-red-500 text-sm mt-1 hidden";
+  error.innerText = field.title || "Invalid input";
+  wrapper.parentNode.insertBefore(error, wrapper.nextSibling);
+
+  field.addEventListener("input", () => {
+
+    let isValid = field.checkValidity();
+
+    // 🔥 Custom validation for textarea (Cover Letter)
+    if (field.id === "coverLetter") {
+      const regex = /^[A-Za-z0-9\s.,'"-]{20,1000}$/;
+      isValid = regex.test(field.value);
+    }
+
+    if (isValid) {
+      field.classList.remove("border-red-500");
+      field.classList.add("border-gray-300");
+      icon.classList.add("hidden");
+      error.classList.add("hidden");
+    } else {
+      field.classList.add("border-red-500");
+      icon.classList.remove("hidden");
+      error.classList.remove("hidden");
+    }
+  });
+});
+</script>
+
+                <!-- ADD SCRIPT HERE -->
+<script>
+const form = document.getElementById("application-form");
+
+form.addEventListener("submit", function () {
+
+setTimeout(function () {
+
+alert("Application submitted successfully!");
+
+form.reset();
+
+}, 1000);
+
+});
+</script>
+                <iframe name="hidden_iframe" style="display:none;"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+ <div id="footer-placeholder"></div>
+    
+ 
+
+<script>
+
+const urlParams = new URLSearchParams(window.location.search);
+let jobId = urlParams.get('id');
+
+// fallback if id missing
+if(jobId === null){
+    jobId = 0;
+}
+
+// document.getElementById('job-id').value = jobId; 
+
+
+// ============================
+// FETCH GOOGLE SHEET
+// ============================
+
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-E728GzI-yf_Vr70SWLwr0PPJofToTgnfigk20dmm6VeoBsvTHR_OdrUeUTkNfUfZVOwU5n1Uh8UE/pub?output=csv";
+
+fetch(sheetURL)
+.then(response => response.text())
+.then(data => {
+
+    console.log("CSV Loaded");
+
+    const rows = data.trim().split("\n");
+
+    // remove header
+    rows.shift();
+
+    if(!rows[jobId]){
+        console.error("Job not found for id:", jobId);
+        return;
+    }
+
+    const job = rows[jobId].split(",");
+
+    console.log("Job row:", job);
+
+    document.title = (job[1] || "Job") + " | qdit Labs Careers";
+
+document.getElementById("job-title").textContent = job[1] || "Not specified";
+
+document.getElementById("job-location")
+    .querySelector("span").textContent = job[3] || "Not specified";
+
+document.getElementById("job-type")
+    .querySelector("span").textContent = job[4] || "Not specified";
+
+document.getElementById("job-department")
+    .textContent = job[2] || "Not specified";
+
+document.getElementById("job-description")
+    .innerHTML = job[5] || "<p>No description provided</p>";
+
+    function renderList(id,data){
+
+        const items = data ? data.split("\\n") : ["Not specified"];
+
+        document.getElementById(id).innerHTML =
+            items.map(item =>
+                `<li class="relative before:absolute before:left-0 before:top-2.5 before:w-2 before:h-2 before:rounded-full before:bg-qdit-primary text-gray-700 pl-4">${item}</li>`
+            ).join("");
+
+    }
+
+    renderList("job-responsibilities",job[7]);
+    renderList("job-requirements",job[8]);
+    renderList("job-benefits",job[9]);
+    renderList("job-key-skills",job[10]);
+
+})
+.catch(error=>{
+    console.error("Fetch error:",error);
+});
+
+
+
+// ============================
+// FORM SUBMIT → GOOGLE FORM
+// ============================
+
+// document.getElementById('application-form')
+// .addEventListener('submit',function(e){
+
+// e.preventDefault();
+
+// window.open(
+// "https://forms.gle/YOUR_GOOGLE_FORM_LINK",
+// "_blank"
+// );
+
+// });
+
+</script>
+    <script src="script.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800, // Animation duration
+    easing: 'ease-in-out', // Smooth easing
+    once: false, // Animate only once per element
+  });
+</script>
+<script>
+(function() {
+    'use strict';
+    
+    // Mobile menu functionality
+    function initializeMobileMenu() {
+        console.log('🔧 Initializing mobile menu...');
+        
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (!menuButton) {
+            console.error('❌ Mobile menu button not found');
+            return;
+        }
+        
+        if (!mobileMenu) {
+            console.error('❌ Mobile menu not found');
+            return;
+        }
+        
+        console.log('✅ Mobile menu elements found');
+        
+        // Remove any existing listeners to prevent duplicates
+        const newButton = menuButton.cloneNode(true);
+        menuButton.parentNode.replaceChild(newButton, menuButton);
+        
+        // Add click listener to toggle menu
+        newButton.addEventListener('click', function(e) {
+            console.log('📱 Menu button clicked');
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const wasHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            const isNowHidden = mobileMenu.classList.contains('hidden');
+            
+            console.log(`Menu: ${wasHidden ? 'hidden' : 'visible'} → ${isNowHidden ? 'hidden' : 'visible'}`);
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!mobileMenu.contains(e.target) && !newButton.contains(e.target)) {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    console.log('📱 Closing menu - clicked outside');
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+        
+        console.log('✅ Mobile menu initialized successfully');
+    }
+
+    // Dropdown toggle function
+    window.toggleDropdown = function(menuId) {
+        console.log(`🔽 Toggling dropdown: ${menuId}`);
+        
+        const menu = document.getElementById(`${menuId}-menu`);
+        const arrow = document.getElementById(`${menuId}-arrow`);
+        
+        if (!menu) {
+            console.error(`❌ Dropdown menu not found: ${menuId}-menu`);
+            return;
+        }
+        
+        const wasHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        
+        if (arrow) {
+            arrow.classList.toggle('rotate-180');
+        } else {
+            console.warn(`⚠️ Arrow not found: ${menuId}-arrow`);
+        }
+        
+        console.log(`Dropdown ${menuId}: ${wasHidden ? 'closed' : 'open'} → ${menu.classList.contains('hidden') ? 'closed' : 'open'}`);
+    };
+    
+    // Initialize when DOM is ready
+    function init() {
+        console.log('🚀 Starting mobile menu initialization...');
+        
+        // Wait a bit for imported content to load
+        setTimeout(() => {
+            initializeMobileMenu();
+        }, 100);
+        
+        // Also try again after a longer delay in case of slow loading
+        setTimeout(() => {
+            if (!document.getElementById('mobile-menu-button')?.onclick) {
+                console.log('🔄 Retrying mobile menu initialization...');
+                initializeMobileMenu();
+            }
+        }, 500);
+    }
+    
+    // Start initialization
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+    
+    // Also initialize on window load as backup
+    window.addEventListener('load', function() {
+        setTimeout(init, 200);
+    });
+})();
+</script>
+
+<!-- Popup Overlay -->
+<div id="whitepaperPopup"
+     class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 transition-all duration-300">
+
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-md w-[90%] overflow-hidden animate-popup">
+
+        <div class="h-2 bg-gradient-to-r from-yellow-400 to-yellow-500"></div>
+
+        <button onclick="closePopup()"
+                class="absolute top-4 right-5 text-gray-400 hover:text-black text-3xl transition">
+            &times;
+        </button>
+
+        <div class="p-8 text-center">
+
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full flex items-center justify-center shadow-lg
+                        bg-gradient-to-r from-yellow-400 to-yellow-500">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-10 h-10 text-black"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+            </div>
+
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+                Whitepaper Coming Soon
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed mb-8">
+                We’re currently preparing our Quantum Readiness Whitepaper.
+                Stay tuned for the official release.
+            </p>
+
+            <button onclick="closePopup()"
+                    class="px-7 py-3 rounded-xl text-black font-medium shadow-lg hover:scale-105 transition duration-300
+                           bg-gradient-to-r from-yellow-400 to-yellow-500">
+                Got It
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function openPopup() {
+    const popup = document.getElementById("whitepaperPopup");
+    popup.classList.remove("hidden");
+    popup.classList.add("flex");
+}
+
+function closePopup() {
+    const popup = document.getElementById("whitepaperPopup");
+    popup.classList.remove("flex");
+    popup.classList.add("hidden");
+}
+</script>
+
+<style>
+@keyframes popupFade {
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-popup {
+    animation: popupFade 0.35s ease;
+}
+</style>
+</body>
+</html>
+
+
